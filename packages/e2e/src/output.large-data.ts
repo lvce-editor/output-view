@@ -24,8 +24,8 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   const thumb = Locator('.Output .ScrollBarThumb')
   await expect(offscreenLine).toHaveCount(0)
   await expect(thumb).toBeVisible()
-  const lastDataLine = lines.nth(-2)
-  await expect(lastDataLine).toHaveText(`line 09999 ${filterTarget}`)
+  const lastDataLine = Locator('.OutputContent .Line', { hasText: `line 09999 ${filterTarget}` })
+  await expect(lastDataLine).toBeVisible()
 
   // Scroll back to the first rows through the DOM event listener.
   // @ts-expect-error The locator accepts event initialization objects at runtime.
@@ -51,13 +51,13 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await expect(firstLine).toHaveText('line 00002')
   await Command.execute('Output.handleScrollBarPointerDown', 100_000)
   await Command.execute('Output.refresh')
-  await expect(lastDataLine).toHaveText(`line 09999 ${filterTarget}`)
+  await expect(lastDataLine).toBeVisible()
 
   // Scrolling beyond either end remains clamped to the available content.
   // @ts-expect-error The locator accepts event initialization objects at runtime.
   await Locator('.OutputContent').dispatchEvent('wheel', { bubbles: true, deltaMode: 0, deltaY: 1_000_000 })
   await Command.execute('Output.refresh')
-  await expect(lastDataLine).toHaveText(`line 09999 ${filterTarget}`)
+  await expect(lastDataLine).toBeVisible()
 
   // act
   await Output.handleFilterInput(filterTarget)

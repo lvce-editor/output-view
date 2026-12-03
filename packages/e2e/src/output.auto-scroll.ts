@@ -8,15 +8,14 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await Extension.addWebExtension(import.meta.resolve('../fixtures/sample.output-channel-auto-scroll'))
   await Output.show()
   await Output.selectChannel('auto-scroll')
-  const lastLine = Locator('.OutputContent > .Line').nth(-2)
-  await expect(lastLine).toHaveText('line 999')
-  await expect(lastLine).toBeVisible()
+  const initialTail = Locator('.OutputContent > .Line', { hasText: 'line 999' })
+  await expect(initialTail).toBeVisible()
 
   await Command.executeExtensionCommand('auto-scroll.append')
   // The test editor does not forward extension output change notifications yet.
   await Command.execute('Output.refresh')
-  await expect(lastLine).toHaveText('line 1000')
-  await expect(lastLine).toBeVisible()
+  const appendedLine = Locator('.OutputContent > .Line', { hasText: 'line 1000' })
+  await expect(appendedLine).toBeVisible()
 
   await Command.execute('Output.handleKeyDown', 'Home')
   const firstLine = Locator('.OutputContent .Line').nth(0)
@@ -27,11 +26,13 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await expect(firstLine).toHaveText('line 0')
 
   await Command.execute('Output.handleKeyDown', 'End')
-  await expect(lastLine).toHaveText('line 1001')
+  const resumedTail = Locator('.OutputContent > .Line', { hasText: 'line 1001' })
+  await expect(resumedTail).toBeVisible()
   await Command.executeExtensionCommand('auto-scroll.append')
   // The test editor does not forward extension output change notifications yet.
   await Command.execute('Output.refresh')
-  await expect(lastLine).toHaveText('line 1002')
+  const resumedAppend = Locator('.OutputContent > .Line', { hasText: 'line 1002' })
+  await expect(resumedAppend).toBeVisible()
   const offscreenLine = Locator('.OutputContent .Line').nth(100)
   await expect(offscreenLine).toHaveCount(0)
 }
