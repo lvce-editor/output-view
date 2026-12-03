@@ -10,7 +10,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Outpu
   await Output.show()
   await Output.selectChannel('structured')
 
-  const repeatedLine = Locator('.OutputContent .Line.info').first()
+  const repeatedLine = Locator('.OutputContent .Line.info').nth(0)
   await expect(repeatedLine).toHaveText('4 cannot execute viewlet command StatusBar.handleItemsChanged: no active instance for StatusBar')
   const count = Locator('.OutputContent .Line.info .OutputRepeatCount')
   await expect(count).toHaveCount(1)

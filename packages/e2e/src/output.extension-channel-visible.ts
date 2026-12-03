@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'output.extension-channel-visible'
 
+// This scenario requires the installed-extension host to register and forward the fixture output channel.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, Extension, Locator, Panel }) => {

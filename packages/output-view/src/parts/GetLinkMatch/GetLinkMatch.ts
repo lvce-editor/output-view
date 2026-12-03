@@ -10,6 +10,6 @@ const trimTrailingPunctuation = (value: string): string => {
 }
 
 export const getLinkMatch = (text: string): string | null => {
-  const match = text.match(RE_URL)
+  const match = RE_URL.exec(text)
   return match ? trimTrailingPunctuation(match[0]) : null
 }

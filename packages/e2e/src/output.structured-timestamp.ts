@@ -10,8 +10,8 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Outpu
   await Output.show()
   await Output.selectChannel('structured')
 
-  const timestamp = Locator('text=2026-07-29T06:37:29.644Z')
+  const timestamp = Locator('.OutputContent .Line', { hasText: '2026-07-29T06:37:29.644Z' })
   await expect(timestamp).toHaveCount(0)
-  const structuredPrefix = Locator('text=[Window]')
+  const structuredPrefix = Locator('.OutputContent .Line', { hasText: '[Window]' })
   await expect(structuredPrefix).toHaveCount(0)
 }

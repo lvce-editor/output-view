@@ -11,12 +11,18 @@ import { loadOptions } from '../LoadOptions/LoadOptions.ts'
 import { restoreState } from '../RestoreState/RestoreState.ts'
 import { setupChangeListener } from '../SetupChangeListener/SetupChangeListener.ts'
 
-const isString = (value: unknown): boolean => {
+const isString = (value: unknown): value is string => {
   return typeof value === 'string'
 }
 
-const getSavedCollapsedUris = (savedState: any): readonly string[] => {
-  if (savedState && savedState.collapsedUris && Array.isArray(savedState.collapsedUris) && savedState.collapsedUris.every(isString)) {
+const getSavedCollapsedUris = (savedState: unknown): readonly string[] => {
+  if (
+    savedState &&
+    typeof savedState === 'object' &&
+    'collapsedUris' in savedState &&
+    Array.isArray(savedState.collapsedUris) &&
+    savedState.collapsedUris.every(isString)
+  ) {
     return savedState.collapsedUris
   }
   return []
@@ -26,7 +32,7 @@ const getMatchingOpen = (options: readonly Option[], id: string): Option | undef
   return options.find((option) => option.id === id) || options[0]
 }
 
-export const loadContent = async (state: OutputState, savedState: any): Promise<OutputState> => {
+export const loadContent = async (state: OutputState, savedState: unknown): Promise<OutputState> => {
   const { applicationId, platform, uri: requestedChannel, watchId } = state
   const collapsedUris = getSavedCollapsedUris(savedState)
   const { filterValue, scrollLockEnabled, selectedOption } = restoreState(savedState)

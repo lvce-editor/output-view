@@ -1,6 +1,7 @@
 import { test, expect } from '@jest/globals'
 import type { OutputState } from '../src/parts/OutputState/OutputState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
+import * as LinePartType from '../src/parts/LinePartType/LinePartType.ts'
 import * as OutputActions from '../src/parts/OutputActions/OutputActions.ts'
 
 test('getActions returns empty array for default state', () => {
@@ -59,11 +60,9 @@ test('getActions returns empty array for complex state', () => {
     ...createDefaultState(),
     error: 'Some error',
     errorCode: 400,
-    // @ts-ignore
-    filteredItems: [[{ type: 'Text', value: 'filtered line' }]],
+    filteredItems: [[{ type: LinePartType.Text, value: 'filtered line' }]],
     filterValue: 'test',
-    // @ts-ignore
-    listItems: [[{ type: 'Text', value: 'test line' }]],
+    listItems: [[{ type: LinePartType.Text, value: 'test line' }]],
     options: [
       { id: 'main', label: 'Main', uri: 'file:///main' },
       { id: 'shared', label: 'Shared', uri: 'file:///shared' },

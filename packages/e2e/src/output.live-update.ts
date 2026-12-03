@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'output.live-update'
 
+// This scenario requires the full editor output channel and its filesystem integration.
 export const skip = 1
 
 // TODO add page object

@@ -11,14 +11,16 @@ interface StructuredLogEntry {
   readonly timestamp: string
 }
 
-const isStructuredLogEntry = (value: any): value is StructuredLogEntry => {
+const isStructuredLogEntry = (value: unknown): value is StructuredLogEntry => {
+  if (!value || typeof value !== 'object') return false
+  const entry = value as Readonly<Record<string, unknown>>
   return (
-    value?.category === 'Window' &&
-    typeof value.level === 'string' &&
-    typeof value.line === 'number' &&
-    typeof value.message === 'string' &&
-    typeof value.source === 'string' &&
-    typeof value.timestamp === 'string'
+    entry.category === 'Window' &&
+    typeof entry.level === 'string' &&
+    typeof entry.line === 'number' &&
+    typeof entry.message === 'string' &&
+    typeof entry.source === 'string' &&
+    typeof entry.timestamp === 'string'
   )
 }
 

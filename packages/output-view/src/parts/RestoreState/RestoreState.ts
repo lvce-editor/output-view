@@ -1,33 +1,11 @@
 import type { RestoredState } from '../RestoredState/RestoredState.ts'
 
-const getSavedFilterValue = (savedState: any): string => {
-  if (savedState && typeof savedState.filterValue === 'string') {
-    return savedState.filterValue
-  }
-  return ''
-}
-
-const getSavedSelectedOption = (savedState: any): string => {
-  if (savedState && typeof savedState.selectedOption === 'string') {
-    return savedState.selectedOption
-  }
-  return ''
-}
-
-const getSavedScrollLockEnabled = (savedState: any): boolean => {
-  if (savedState && typeof savedState.scrollLockEnabled === 'boolean') {
-    return savedState.scrollLockEnabled
-  }
-  return false
-}
-
 export const restoreState = (savedState: unknown): RestoredState => {
-  const filterValue = getSavedFilterValue(savedState)
-  const selectedOption = getSavedSelectedOption(savedState)
-  const scrollLockEnabled = getSavedScrollLockEnabled(savedState)
+  const saved = savedState && typeof savedState === 'object' ? (savedState as Readonly<Record<string, unknown>>) : {}
+  const { filterValue, scrollLockEnabled, selectedOption } = saved
   return {
-    filterValue,
-    scrollLockEnabled,
-    selectedOption,
+    filterValue: typeof filterValue === 'string' ? filterValue : '',
+    scrollLockEnabled: typeof scrollLockEnabled === 'boolean' && scrollLockEnabled,
+    selectedOption: typeof selectedOption === 'string' ? selectedOption : '',
   }
 }
