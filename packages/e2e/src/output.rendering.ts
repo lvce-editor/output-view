@@ -22,6 +22,6 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Outpu
 
   const lines = Locator('.OutputContent .Line')
   await expect(lines).toHaveCount(2)
-  const firstLine = lines.first()
+  const firstLine = lines.nth(0)
   await expect(firstLine).toHaveText('test content')
 }

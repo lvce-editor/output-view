@@ -1,3 +1,3 @@
-export const getFileNameIcon = (file: any): string => {
+export const getFileNameIcon = (file: unknown): string => {
   return ''
 }

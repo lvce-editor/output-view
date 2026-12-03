@@ -6,7 +6,6 @@ export const handleFileChange = async (watchId: number): Promise<void> => {
   for (const key of keys) {
     const instance = OutputStates.get(key)
     if (instance.newState.watchId === watchId) {
-      // @ts-ignore
       await RendererWorker.invoke('Output.refresh')
     }
   }

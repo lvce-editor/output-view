@@ -1,3 +1,3 @@
-export const error = (error: any): void => {
+export const error = (error: unknown): void => {
   console.error(error)
 }

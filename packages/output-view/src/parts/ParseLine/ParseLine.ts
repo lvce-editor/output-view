@@ -9,7 +9,7 @@ const RE_SOURCE_LOCATION = /:(\d+)(?::(\d+))?$/
 
 const getLinkPart = (match: string): LinePart => {
   if (RE_SOURCE_LINK.test(match)) {
-    const locationMatch = match.match(RE_SOURCE_LOCATION)
+    const locationMatch = RE_SOURCE_LOCATION.exec(match)
     const lineNumber = locationMatch ? Number(locationMatch[1]) : undefined
     const columnNumber = locationMatch?.[2] ? Number(locationMatch[2]) : undefined
     return {

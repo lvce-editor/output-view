@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'output.structured-source'
 
-export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Output, Workspace }) => {
+export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Output }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const fileUri = `${tmpDir}/test.txt`
   const plainFileUri = `${tmpDir}/plain.txt`
@@ -10,7 +10,7 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locato
     { content: 'first\nsecond\nthird', uri: fileUri },
     { content: 'plain file content', uri: plainFileUri },
   ])
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   const extensionUri = import.meta.resolve('../fixtures/sample.output-channel-structured')
   await Extension.addWebExtension(extensionUri)
   await Output.show()
@@ -18,7 +18,7 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locato
 
   const links = Locator('.OutputContent .OutputSourceLink')
   await expect(links).toHaveCount(5)
-  const warningSource = links.first()
+  const warningSource = links.nth(0)
   await expect(warningSource).toHaveText('rendererWorkerMain.js:3455')
   await expect(warningSource).toHaveAttribute('href', 'lvce://-/packages/renderer-worker/dist/rendererWorkerMain.js')
   await expect(warningSource).toHaveAttribute('data-line', '3455')
@@ -39,7 +39,7 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locato
   await fileStackLink.dispatchEvent('click', { bubbles: true })
   await expect(editor).toBeVisible()
   await Editor.shouldHaveSelections(new Uint32Array([2, 0, 2, 0]))
-  const fileLink = fileLinks.first()
+  const fileLink = fileLinks.nth(0)
   await expect(fileLink).toHaveAttribute('href', plainFileUri)
   // @ts-expect-error The locator accepts event initialization objects at runtime.
   await fileLink.dispatchEvent('click', { bubbles: true })

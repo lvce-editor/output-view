@@ -2,7 +2,13 @@ import type { DomEventListener } from '@lvce-editor/virtual-dom-worker'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import * as InputSource from '../InputSource/InputSource.ts'
 
-export const renderEventListeners = (): readonly DomEventListener[] => {
+export type OutputEventListener = Omit<DomEventListener, 'params'> & {
+  readonly params: readonly (string | number)[]
+  readonly stopPropagation?: boolean
+  readonly trackPointerEvents?: readonly string[]
+}
+
+export const renderEventListeners = (): readonly OutputEventListener[] => {
   return [
     { name: DomEventListenerFunctions.HandleWheel, params: ['handleWheel', 'event.deltaMode', 'event.deltaY'], passive: true },
     { name: DomEventListenerFunctions.HandleKeyDown, params: ['handleKeyDown', 'event.key'] },
@@ -12,7 +18,7 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       preventDefault: true,
       stopPropagation: true,
       trackPointerEvents: [DomEventListenerFunctions.HandleScrollBarMove, DomEventListenerFunctions.HandleScrollBarPointerCaptureLost],
-    } as DomEventListener,
+    },
     { name: DomEventListenerFunctions.HandleScrollBarMove, params: ['handleScrollBarMove', 'event.clientY'] },
     { name: DomEventListenerFunctions.HandleScrollBarPointerCaptureLost, params: ['handleScrollBarCaptureLost'] },
     {
@@ -34,7 +40,6 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
     },
     {
       name: DomEventListenerFunctions.HandleFilterInput,
-      // @ts-ignore
       params: ['handleFilterInput', 'event.target.value', InputSource.User],
     },
     {

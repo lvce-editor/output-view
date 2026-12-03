@@ -16,7 +16,7 @@ export const aggregateLines = (lines: readonly Line[]): readonly Line[] => {
   let repeatCount = 0
   for (const line of lines) {
     const key = getAggregationKey(line)
-    if (result.length > 0 && key === previousKey) {
+    if (key === previousKey && result.length > 0) {
       repeatCount++
       const previousIndex = result.length - 1
       result[previousIndex] = withRepeatCount(result.at(-1)!, repeatCount)

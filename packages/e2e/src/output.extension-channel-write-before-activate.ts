@@ -2,9 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'output.extension-channel-write-before-activate'
 
+// This scenario requires the installed-extension host to register and forward the fixture output channel.
 export const skip = 1
 
-const expectAddWebExtensionToThrow = async (Extension: any, uri: string, expectedMessage: string): Promise<void> => {
+const expectAddWebExtensionToThrow = async (
+  Extension: Readonly<Pick<Parameters<Test>[0]['Extension'], 'addWebExtension'>>,
+  uri: string,
+  expectedMessage: string,
+): Promise<void> => {
   try {
     await Extension.addWebExtension(uri)
   } catch (error) {

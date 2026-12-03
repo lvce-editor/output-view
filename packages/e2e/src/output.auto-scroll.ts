@@ -8,7 +8,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await Extension.addWebExtension(import.meta.resolve('../fixtures/sample.output-channel-auto-scroll'))
   await Output.show()
   await Output.selectChannel('auto-scroll')
-  const lastLine = Locator('.OutputContent .Line:nth-last-child(2)')
+  const lastLine = Locator('.OutputContent > .Line').nth(-2)
   await expect(lastLine).toHaveText('line 999')
   await expect(lastLine).toBeVisible()
 
@@ -19,7 +19,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await expect(lastLine).toBeVisible()
 
   await Command.execute('Output.handleKeyDown', 'Home')
-  const firstLine = Locator('.OutputContent .Line').first()
+  const firstLine = Locator('.OutputContent .Line').nth(0)
   await expect(firstLine).toHaveText('line 0')
   await Command.executeExtensionCommand('auto-scroll.append')
   // The test editor does not forward extension output change notifications yet.

@@ -4,25 +4,9 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import { handleFileChange } from '../src/parts/HandleFileChange/HandleFileChange.ts'
 import * as OutputStates from '../src/parts/OutputStates/OutputStates.ts'
 
-test('should handle file change without throwing error', async () => {
+test.each([123, 999])('ignores a file change with no matching watch ID (%i)', async (watchId) => {
   using mockRpc = RendererWorker.registerMockRpc({})
-  // The function should complete without throwing an error
-  // even if there are no matching watchIds
-  await expect(handleFileChange(123)).resolves.toBeUndefined()
-  expect(mockRpc.invocations).toEqual([])
-})
-
-test('should handle file change with different watchId', async () => {
-  using mockRpc = RendererWorker.registerMockRpc({})
-  // Test with a different watchId
-  await expect(handleFileChange(999)).resolves.toBeUndefined()
-  expect(mockRpc.invocations).toEqual([])
-})
-
-test('should handle file change with empty states', async () => {
-  using mockRpc = RendererWorker.registerMockRpc({})
-  // Test with no output states
-  await expect(handleFileChange(123)).resolves.toBeUndefined()
+  await expect(handleFileChange(watchId)).resolves.toBeUndefined()
   expect(mockRpc.invocations).toEqual([])
 })
 
