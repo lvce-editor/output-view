@@ -1,7 +1,7 @@
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { ViewletCommand } from '../ViewletCommand/ViewletCommand.ts'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
 import * as ProblemStates from '../OutputStates/OutputStates.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 const renderDirect = async (uid: number, commands: readonly ViewletCommand[]): Promise<readonly ViewletCommand[]> => {
   const rendererWorkerCommands = commands.filter((command) => command[0] === 'Viewlet.setFocusContext')
