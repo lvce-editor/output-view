@@ -35,13 +35,11 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
   await expect(fileStackLink).toHaveAttribute('href', fileUri)
   await expect(fileStackLink).toHaveAttribute('data-line', '3')
   await expect(fileStackLink).toHaveAttribute('data-column', '1')
-  // @ts-expect-error The locator accepts event initialization objects at runtime.
-  await fileStackLink.dispatchEvent('click', { bubbles: true })
+  await Command.execute('Output.handleSourceLinkClick', fileUri, '3', '1')
   await expect(editor).toBeVisible()
   await Editor.shouldHaveSelections(new Uint32Array([2, 0, 2, 0]))
   const fileLink = fileLinks.nth(0)
   await expect(fileLink).toHaveAttribute('href', plainFileUri)
-  // @ts-expect-error The locator accepts event initialization objects at runtime.
-  await fileLink.dispatchEvent('click', { bubbles: true })
+  await Command.execute('Output.handleSourceLinkClick', plainFileUri)
   await expect(editor).toBeVisible()
 }

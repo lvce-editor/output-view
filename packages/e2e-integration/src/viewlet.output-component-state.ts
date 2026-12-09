@@ -10,7 +10,7 @@ export const name = 'viewlet.output-component-state'
 export const test: Test = async ({ Command, expect, Locator, Main }) => {
   await Command.execute('Layout.showPanel', 'Output')
 
-  const components = (await Command.execute('ComponentState.getComponents')) as readonly ComponentInfo[]
+  const components = await Command.execute<readonly ComponentInfo[]>('ComponentState.getComponents')
   const component = components.find((item) => item.moduleId === 'Output')
   if (!component) {
     throw new Error('Expected an Output component')
