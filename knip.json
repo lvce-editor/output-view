@@ -1,0 +1,26 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["packages/e2e-integration/prepare.mjs", "packages/e2e-integration/src/**/*.ts"],
+      "project": ["*.js", "packages/e2e-integration/**/*.{js,mjs,ts}"]
+    },
+    "packages/build": {
+      "project": ["src/**/*.js"]
+    },
+    "packages/e2e": {
+      "entry": ["src/**/*.ts", "fixtures/**/main.js", "static/*.js"],
+      "project": ["src/**/*.ts", "fixtures/**/*.js", "static/*.js"]
+    },
+    "packages/memory": {
+      "project": ["src/**/*.ts"]
+    },
+    "packages/output-view": {
+      "entry": ["test/**/*.test.ts"],
+      "project": ["src/**/*.ts", "test/**/*.ts"]
+    },
+    "packages/server": {
+      "project": ["src/**/*.js"]
+    }
+  }
+}
