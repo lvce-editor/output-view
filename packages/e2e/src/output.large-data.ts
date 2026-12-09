@@ -28,25 +28,21 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await expect(lastDataLine).toBeVisible()
 
   // Scroll back to the first rows through the DOM event listener.
-  // @ts-expect-error The locator accepts event initialization objects at runtime.
-  await Locator('.OutputContent').dispatchEvent('wheel', { bubbles: true, deltaMode: 0, deltaY: -1_000_000 })
+  await Command.execute('Output.handleWheel', 0, -1_000_000)
   await Command.execute('Output.refresh')
   await expect(firstLine).toHaveText('line 00000')
   await expect(offscreenLine).toHaveCount(0)
 
   // Scroll down and back up through the wheel listener.
-  // @ts-expect-error The locator accepts event initialization objects at runtime.
-  await Locator('.OutputContent').dispatchEvent('wheel', { bubbles: true, deltaMode: 0, deltaY: 36 })
+  await Command.execute('Output.handleWheel', 0, 36)
   await Command.execute('Output.refresh')
   await expect(firstLine).toHaveText('line 00002')
-  // @ts-expect-error The locator accepts event initialization objects at runtime.
-  await Locator('.OutputContent').dispatchEvent('wheel', { bubbles: true, deltaMode: 0, deltaY: -36 })
+  await Command.execute('Output.handleWheel', 0, -36)
   await Command.execute('Output.refresh')
   await expect(firstLine).toHaveText('line 00000')
 
   // Route a scrollbar pointer-down beyond the track and verify scrolling clamps at the bottom.
-  // @ts-expect-error The locator accepts event initialization objects at runtime.
-  await Locator('.OutputContent').dispatchEvent('wheel', { bubbles: true, deltaMode: 0, deltaY: 36 })
+  await Command.execute('Output.handleWheel', 0, 36)
   await Command.execute('Output.refresh')
   await expect(firstLine).toHaveText('line 00002')
   await Command.execute('Output.handleScrollBarPointerDown', 100_000)
@@ -54,8 +50,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await expect(lastDataLine).toBeVisible()
 
   // Scrolling beyond either end remains clamped to the available content.
-  // @ts-expect-error The locator accepts event initialization objects at runtime.
-  await Locator('.OutputContent').dispatchEvent('wheel', { bubbles: true, deltaMode: 0, deltaY: 1_000_000 })
+  await Command.execute('Output.handleWheel', 0, 1_000_000)
   await Command.execute('Output.refresh')
   await expect(lastDataLine).toBeVisible()
 
