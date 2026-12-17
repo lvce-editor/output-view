@@ -38,7 +38,7 @@ test('sets component state while retaining its output watcher', async () => {
 test.each([null, [], 'invalid', 1])('rejects invalid component state %p without changing state', async (value: unknown) => {
   const before = OutputStates.get(uid)
 
-  await expect(commandMap['Output.setComponentState'](uid, value as OutputState)).rejects.toThrow('Output state must be an object')
+  await expect(commandMap['Output.setComponentState'](uid, value)).rejects.toThrow('Output state must be an object')
 
   expect(OutputStates.get(uid)).toEqual(before)
 })

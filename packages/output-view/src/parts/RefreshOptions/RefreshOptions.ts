@@ -9,10 +9,11 @@ import { setupChangeListener } from '../SetupChangeListener/SetupChangeListener.
 export const refreshOptions = async (state: OutputState): Promise<OutputState> => {
   const { applicationId, filterValue, platform, selectedOption, watchId } = state
   const options = await loadOptions(platform, applicationId)
-  const option = options.find((option) => option.id === selectedOption) || options[0]
+  const option = options.find((option) => option.id === selectedOption) || options.at(0)
   if (!option) {
     await setupChangeListener(watchId, 0, '')
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
       ...state,
       error: '',
       errorCode: 0,
@@ -25,6 +26,7 @@ export const refreshOptions = async (state: OutputState): Promise<OutputState> =
   }
   if (option.id === selectedOption) {
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
       ...state,
       options,
     }
@@ -34,6 +36,7 @@ export const refreshOptions = async (state: OutputState): Promise<OutputState> =
   const newWatchId = isExtensionOutputUri(option.uri) ? 0 : createWatchId()
   await setupChangeListener(watchId, newWatchId, option.uri)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
     ...state,
     error,
     errorCode: code,

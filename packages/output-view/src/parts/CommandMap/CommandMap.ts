@@ -54,12 +54,12 @@ const setPreviewSandboxActive = async (active: boolean): Promise<void> => {
   }
   PreviewSandboxState.setActive(active)
   for (const uid of OutputStates.getKeys()) {
-    const current = OutputStates.get(uid)
+    const current = OutputStates.find(uid)
     if (!current) {
       continue
     }
     const updatedState = await refreshOptions(current.newState)
-    const latest = OutputStates.get(uid)
+    const latest = OutputStates.find(uid)
     if (!latest) {
       continue
     }

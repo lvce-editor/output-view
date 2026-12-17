@@ -1,10 +1,14 @@
-import { expect, jest, test } from '@jest/globals'
+import { beforeEach, expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { RendererProcess } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import * as OutputStates from '../src/parts/OutputStates/OutputStates.ts'
 import * as Render2 from '../src/parts/Render2/Render2.ts'
+
+beforeEach(() => {
+  OutputStates.clear()
+})
 
 test('render2 returns renderer commands when no direct renderer is connected', () => {
   const uid = 1
