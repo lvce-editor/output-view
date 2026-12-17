@@ -1,8 +1,12 @@
-import { test, expect } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleFileChange } from '../src/parts/HandleFileChange/HandleFileChange.ts'
 import * as OutputStates from '../src/parts/OutputStates/OutputStates.ts'
+
+beforeEach(() => {
+  OutputStates.clear()
+})
 
 test.each([123, 999])('ignores a file change with no matching watch ID (%i)', async (watchId) => {
   using mockRpc = RendererWorker.registerMockRpc({})

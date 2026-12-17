@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Output }) => {
   // arrange
   const uri = 'memfs:///extension-detail-output.txt'
   await FileSystem.writeFile(uri, 'Error: Failed to load Changelog content\n')
@@ -23,7 +23,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator }) => {
   await expect(content).toContainText('Error: Failed to load Readme content')
 
   // act
-  await Command.execute('Output.clear')
+  await Output.clear()
 
   // assert
   await expect(content).toHaveText('')

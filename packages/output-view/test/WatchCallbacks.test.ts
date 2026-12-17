@@ -25,7 +25,7 @@ test('executeWatchCallBack - executes registered callback', async () => {
 })
 
 test('executeWatchCallBack - throws for unregistered callback', () => {
-  expect(() => executeWatchCallBack(999)).toThrow()
+  expect(() => executeWatchCallBack(999)).toThrow('is not a function')
 })
 
 test('unregisterWatchCallback - removes registered callback', () => {

@@ -10,6 +10,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
     { content: 'first\nsecond\nthird', uri: fileUri },
     { content: 'plain file content', uri: plainFileUri },
   ])
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
   await Command.execute('Workspace.setUri', tmpDir)
   const extensionUri = import.meta.resolve('../fixtures/sample.output-channel-structured')
   await Extension.addWebExtension(extensionUri)
