@@ -10,7 +10,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   const extensionUri = import.meta.resolve('../fixtures/sample.output-channel-filter')
   await Extension.addWebExtension(extensionUri)
   await Panel.open('Output')
-  await Command.execute('Panel.selectIndex', 1)
+  await Panel.selectIndex(1)
 
   // act
   await Output.selectChannel('xyz')

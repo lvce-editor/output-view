@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'output.structured-source'
 
-export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Output }) => {
+export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Output, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   const fileUri = `${tmpDir}/test.txt`
   const plainFileUri = `${tmpDir}/plain.txt`
@@ -10,7 +10,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
     { content: 'first\nsecond\nthird', uri: fileUri },
     { content: 'plain file content', uri: plainFileUri },
   ])
-  await Command.execute('Workspace.setUri', tmpDir)
+  await Workspace.setUri(tmpDir)
   const extensionUri = import.meta.resolve('../fixtures/sample.output-channel-structured')
   await Extension.addWebExtension(extensionUri)
   await Output.show()
