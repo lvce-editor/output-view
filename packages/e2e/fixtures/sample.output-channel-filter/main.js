@@ -6,8 +6,8 @@ const outputChannelProvider = {
 const main = async () => {
   const channel = createOutputChannel(outputChannelProvider.id)
   await activate()
-  await channel.appendLine('test content a')
-  await channel.append('test content b')
+  // write both lines in a single call so the output is never read between two writes
+  await channel.append('test content a\ntest content b')
   registerCommand({
     id: 'xyz.sampleCommand',
     async execute() {
