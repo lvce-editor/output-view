@@ -7,11 +7,11 @@ import { openFindWidget } from '../src/parts/OpenFindWidget/OpenFindWidget.ts'
 test('openFindWidget - returns same state for now', async () => {
   const state: OutputState = createDefaultState()
   const result = await openFindWidget(state)
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
 })
 
 test('closeFindWidget - returns same state for now', async () => {
   const state: OutputState = createDefaultState()
   const result = await closeFindWidget(state)
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
 })

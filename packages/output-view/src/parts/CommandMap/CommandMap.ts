@@ -48,24 +48,26 @@ import * as WatchCallback from '../WatchCallbacks/WatchCallbacks.ts'
 const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true): Promise<void> =>
   HandleMessagePort.handleMessagePort(port, commandMap, setAsRendererProcess)
 
+const refreshInstanceOptions = async (uid: number): Promise<void> => {
+  const current = OutputStates.find(uid)
+  if (!current) {
+    return
+  }
+  const updatedState = await refreshOptions(current.newState)
+  const latest = OutputStates.find(uid)
+  if (!latest) {
+    return
+  }
+  OutputStates.set(uid, latest.oldState, { ...latest.newState, ...updatedState })
+  await RendererWorker.invoke('Viewlet.requestRender', uid)
+}
+
 const setPreviewSandboxActive = async (active: boolean): Promise<void> => {
   if (PreviewSandboxState.isActive() === active) {
     return
   }
   PreviewSandboxState.setActive(active)
-  for (const uid of OutputStates.getKeys()) {
-    const current = OutputStates.find(uid)
-    if (!current) {
-      continue
-    }
-    const updatedState = await refreshOptions(current.newState)
-    const latest = OutputStates.find(uid)
-    if (!latest) {
-      continue
-    }
-    OutputStates.set(uid, latest.oldState, { ...latest.newState, ...updatedState })
-    await RendererWorker.invoke('Viewlet.requestRender', uid)
-  }
+  await Promise.all(OutputStates.getKeys().map(refreshInstanceOptions))
 }
 
 export const commandMap = {

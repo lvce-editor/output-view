@@ -6,7 +6,7 @@ test('handleData returns the same state with all properties preserved', async ()
   const state = createDefaultState()
   const result = await handleData(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result).not.toBe(state) // Should be a new object
 })
 
@@ -25,7 +25,7 @@ test('handleData preserves state properties with custom values', async () => {
   }
   const result = await handleData(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result).not.toBe(state)
 })
 
@@ -36,9 +36,9 @@ test('handleData preserves array properties', async () => {
   }
   const result = await handleData(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result).not.toBe(state)
-  expect(result.collapsedUris).toEqual(['uri1', 'uri2'])
+  expect(result.collapsedUris).toStrictEqual(['uri1', 'uri2'])
 })
 
 test('handleData handles state with all properties set', async () => {
@@ -70,7 +70,7 @@ test('handleData handles state with all properties set', async () => {
   }
   const result = await handleData(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result).not.toBe(state)
 })
 
@@ -80,7 +80,7 @@ test('handleData returns a promise', async () => {
 
   expect(result).toBeInstanceOf(Promise)
   const resolved = await result
-  expect(resolved).toEqual(state)
+  expect(resolved).toStrictEqual(state)
 })
 
 test('handleData handles empty state object', async () => {
@@ -88,17 +88,17 @@ test('handleData handles empty state object', async () => {
   const result = await handleData(state)
 
   // All default properties should be preserved
-  expect(result.buttons).toEqual([])
-  expect(result.collapsedUris).toEqual([])
+  expect(result.buttons).toStrictEqual([])
+  expect(result.collapsedUris).toStrictEqual([])
   expect(result.error).toBe('')
   expect(result.errorCode).toBe(0)
-  expect(result.filteredItems).toEqual([])
+  expect(result.filteredItems).toStrictEqual([])
   expect(result.filterValue).toBe('')
   expect(result.focusedIndex).toBe(-2)
   expect(result.height).toBe(0)
-  expect(result.listItems).toEqual([])
+  expect(result.listItems).toStrictEqual([])
   expect(result.message).toBe('')
-  expect(result.options).toEqual([])
+  expect(result.options).toStrictEqual([])
   expect(result.scrollLockEnabled).toBe(false)
   expect(result.uri).toBe('')
   expect(result.watchId).toBe(0)

@@ -6,7 +6,7 @@ import * as LinePartType from '../src/parts/LinePartType/LinePartType.ts'
 
 test('getContentDom - renders container and lines', () => {
   const dom = getContentDom([[{ type: LinePartType.Text, value: 'x' }], [{ type: LinePartType.Text, value: 'y' }]], '')
-  expect(dom[0]).toEqual({
+  expect(dom[0]).toStrictEqual({
     childCount: 2,
     className: 'OutputContent',
     onKeyDown: DomEventListenerFunctions.HandleKeyDown,
@@ -20,5 +20,5 @@ test('getContentDom - renders container and lines', () => {
 })
 
 test('getContentDom - returns empty when error present', () => {
-  expect(getContentDom([[{ type: LinePartType.Text, value: 'a' }]], 'boom')).toEqual([])
+  expect(getContentDom([[{ type: LinePartType.Text, value: 'a' }]], 'boom')).toStrictEqual([])
 })

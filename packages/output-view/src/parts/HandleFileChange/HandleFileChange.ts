@@ -3,10 +3,6 @@ import * as OutputStates from '../OutputStates/OutputStates.ts'
 
 export const handleFileChange = async (watchId: number): Promise<void> => {
   const keys = OutputStates.getKeys()
-  for (const key of keys) {
-    const instance = OutputStates.get(key)
-    if (instance.newState.watchId === watchId) {
-      await RendererWorker.invoke('Output.refresh')
-    }
-  }
+  const matchingKeys = keys.filter((key) => OutputStates.get(key).newState.watchId === watchId)
+  await Promise.all(matchingKeys.map(() => RendererWorker.invoke('Output.refresh')))
 }

@@ -13,7 +13,7 @@ test('renderFilterValue returns correct ViewletCommand structure', () => {
 
   const result = renderFilterValue(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setValueByName', 123, InputName.Filter, 'test-filter'])
+  expect(result).toStrictEqual(['Viewlet.setValueByName', 123, InputName.Filter, 'test-filter'])
 })
 
 test('renderFilterValue handles empty filter value', () => {
@@ -26,7 +26,7 @@ test('renderFilterValue handles empty filter value', () => {
 
   const result = renderFilterValue(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setValueByName', 456, InputName.Filter, ''])
+  expect(result).toStrictEqual(['Viewlet.setValueByName', 456, InputName.Filter, ''])
 })
 
 test('renderFilterValue handles different filter values', () => {
@@ -59,5 +59,5 @@ test('renderFilterValue ignores oldState values', () => {
 
   const result = renderFilterValue(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setValueByName', 222, InputName.Filter, 'new-filter'])
+  expect(result).toStrictEqual(['Viewlet.setValueByName', 222, InputName.Filter, 'new-filter'])
 })

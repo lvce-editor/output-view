@@ -14,7 +14,7 @@ test('parseStructuredLogLine - parses a Window NDJSON record', () => {
     }),
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { type: LinePartType.LogLevel, value: 'warning' },
     { type: LinePartType.Text, value: 'cannot execute handleBlur instance not found 17' },
     { type: LinePartType.Text, value: ' ' },
@@ -40,7 +40,7 @@ test('parseStructuredLogLine - hides timestamp and empty source', () => {
     }),
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { type: LinePartType.LogLevel, value: 'info' },
     { type: LinePartType.Text, value: 'ready' },
   ])
@@ -58,7 +58,7 @@ test('parseStructuredLogLine - normalizes warn level', () => {
     }),
   )
 
-  expect(result?.[0]).toEqual({ type: LinePartType.LogLevel, value: 'warning' })
+  expect(result?.[0]).toStrictEqual({ type: LinePartType.LogLevel, value: 'warning' })
 })
 
 test('parseStructuredLogLine - ignores unrelated JSON output', () => {

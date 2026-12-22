@@ -19,10 +19,10 @@ test('clear - clears file and reloads', async () => {
   })
   const state: OutputState = { ...createDefaultState(), options: [{ id: 'a', label: 'A', uri: 'file:///a' }], selectedOption: 'a' }
   const result = await clear(state)
-  expect(result.listItems).toEqual([[{ type: LinePartType.Text, value: '' }]])
+  expect(result.listItems).toStrictEqual([[{ type: LinePartType.Text, value: '' }]])
   expect(result.error).toBe('')
   expect(result.errorCode).toBe(0)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.writeFile', 'file:///a', ''],
     ['FileSystem.readFile', 'file:///a'],
   ])
@@ -38,10 +38,10 @@ test('clear - clears isolated extension output through extension management work
 
   const result = await clear(state)
 
-  expect(result.listItems).toEqual([[{ type: LinePartType.Text, value: '' }]])
+  expect(result.listItems).toStrictEqual([[{ type: LinePartType.Text, value: '' }]])
   expect(result.error).toBe('')
   expect(result.errorCode).toBe(0)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Extensions.clearOutputChannel', uri],
     ['Extensions.readOutputChannel', uri],
   ])

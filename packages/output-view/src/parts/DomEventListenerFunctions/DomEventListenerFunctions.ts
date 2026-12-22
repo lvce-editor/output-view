@@ -1,8 +1,5 @@
-export const HandleBlur = 'handleBlur'
-export const HandleClearFilterClick = 'handleClearFilterClick'
 export const HandleContextMenu = 'handleContextMenu'
 export const HandleFilterInput = 'handleFilterInput'
-export const HandlePointerDown = 'handlePointerDown'
 export const HandleSelect = 'handleSelect'
 export const HandleButtonClick = 'handleButtonClick'
 export const HandleSourceLinkClick = 'handleSourceLinkClick'

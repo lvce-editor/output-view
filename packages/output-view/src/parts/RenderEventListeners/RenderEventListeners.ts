@@ -22,10 +22,6 @@ export const renderEventListeners = (): readonly OutputEventListener[] => {
     { name: DomEventListenerFunctions.HandleScrollBarMove, params: ['handleScrollBarMove', 'event.clientY'] },
     { name: DomEventListenerFunctions.HandleScrollBarPointerCaptureLost, params: ['handleScrollBarCaptureLost'] },
     {
-      name: DomEventListenerFunctions.HandleBlur,
-      params: ['handleBlur'],
-    },
-    {
       name: DomEventListenerFunctions.HandleButtonClick,
       params: ['handleButtonClick', 'event.target.name'],
     },
@@ -43,17 +39,9 @@ export const renderEventListeners = (): readonly OutputEventListener[] => {
       params: ['handleFilterInput', 'event.target.value', InputSource.User],
     },
     {
-      name: DomEventListenerFunctions.HandleClearFilterClick,
-      params: ['clearFilter'],
-    },
-    {
       name: DomEventListenerFunctions.HandleSourceLinkClick,
       params: ['handleSourceLinkClick', 'event.target.href', 'event.target.dataset.line', 'event.target.dataset.column'],
       preventDefault: true,
-    },
-    {
-      name: DomEventListenerFunctions.HandlePointerDown,
-      params: ['handleClickAt', 'event.clientX', 'event.clientY'],
     },
   ]
 }

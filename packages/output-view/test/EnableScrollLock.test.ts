@@ -9,7 +9,7 @@ test('should enable scroll lock when disabled', async () => {
 
   expect(result.scrollLockEnabled).toBe(true)
   expect(result).not.toBe(state)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     scrollLockEnabled: true,
   })

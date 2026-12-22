@@ -12,7 +12,7 @@ test('saveOutputAs returns same state when no uri is selected', async () => {
   const result = await saveOutputAs(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['FilePicker.showSaveFilePicker']])
+  expect(mockRpc.invocations).toStrictEqual([['FilePicker.showSaveFilePicker']])
 })
 
 test('saveOutputAs writes file content when uri is selected', async () => {
@@ -34,8 +34,8 @@ test('saveOutputAs writes file content when uri is selected', async () => {
   const result = await saveOutputAs(state)
 
   expect(result).toBe(state)
-  expect(mockRendererRpc.invocations).toEqual([['FilePicker.showSaveFilePicker']])
-  expect(mockFileSystemRpc.invocations).toEqual([['FileSystem.writeFile', mockUri, 'test line 1\ntest line 2']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['FilePicker.showSaveFilePicker']])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([['FileSystem.writeFile', mockUri, 'test line 1\ntest line 2']])
 })
 
 test('saveOutputAs handles empty listItems', async () => {
@@ -55,8 +55,8 @@ test('saveOutputAs handles empty listItems', async () => {
   const result = await saveOutputAs(state)
 
   expect(result).toBe(state)
-  expect(mockRendererRpc.invocations).toEqual([['FilePicker.showSaveFilePicker']])
-  expect(mockFileSystemRpc.invocations).toEqual([['FileSystem.writeFile', mockUri, '']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['FilePicker.showSaveFilePicker']])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([['FileSystem.writeFile', mockUri, '']])
 })
 
 test('saveOutputAs returns same state for different input states', async () => {
@@ -72,7 +72,7 @@ test('saveOutputAs returns same state for different input states', async () => {
 
   expect(result1).toBe(state1)
   expect(result2).toBe(state2)
-  expect(mockRpc.invocations).toEqual([['FilePicker.showSaveFilePicker'], ['FilePicker.showSaveFilePicker']])
+  expect(mockRpc.invocations).toStrictEqual([['FilePicker.showSaveFilePicker'], ['FilePicker.showSaveFilePicker']])
 })
 
 test('saveOutputAs resolves successfully', async () => {
@@ -83,5 +83,5 @@ test('saveOutputAs resolves successfully', async () => {
   const state = createDefaultState()
 
   await expect(saveOutputAs(state)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([['FilePicker.showSaveFilePicker']])
+  expect(mockRpc.invocations).toStrictEqual([['FilePicker.showSaveFilePicker']])
 })

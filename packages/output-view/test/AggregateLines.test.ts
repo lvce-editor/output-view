@@ -9,7 +9,7 @@ const infoLine: Line = [
 ]
 
 test('aggregateLines - aggregates adjacent identical messages', () => {
-  expect(aggregateLines([infoLine, infoLine, infoLine, infoLine])).toEqual([
+  expect(aggregateLines([infoLine, infoLine, infoLine, infoLine])).toStrictEqual([
     [
       { type: LinePartType.RepeatCount, value: '4' },
       { type: LinePartType.LogLevel, value: 'info' },
@@ -23,14 +23,14 @@ test('aggregateLines - does not aggregate different levels', () => {
     { type: LinePartType.LogLevel, value: 'warning' },
     { type: LinePartType.Text, value: 'cannot execute viewlet command' },
   ]
-  expect(aggregateLines([infoLine, warningLine])).toEqual([infoLine, warningLine])
+  expect(aggregateLines([infoLine, warningLine])).toStrictEqual([infoLine, warningLine])
 })
 
 test('aggregateLines - preserves ordering around non-adjacent duplicates', () => {
   const otherLine: Line = [{ type: LinePartType.Text, value: 'other' }]
-  expect(aggregateLines([infoLine, otherLine, infoLine])).toEqual([infoLine, otherLine, infoLine])
+  expect(aggregateLines([infoLine, otherLine, infoLine])).toStrictEqual([infoLine, otherLine, infoLine])
 })
 
 test('aggregateLines - returns an empty list unchanged', () => {
-  expect(aggregateLines([])).toEqual([])
+  expect(aggregateLines([])).toStrictEqual([])
 })

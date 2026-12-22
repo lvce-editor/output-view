@@ -14,7 +14,7 @@ test('getActionsVirtualDom - wraps select in actions container', () => {
   const buttons: readonly ActionButton[] = []
   const result = getActionsVirtualDom(options, buttons)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: ClassNames.Actions,
     role: 'toolbar',

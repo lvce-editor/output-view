@@ -14,7 +14,7 @@ test('getSelectVirtualDom - renders select with options', () => {
 
   const dom = getSelectVirtualDom(options)
 
-  expect(dom[0]).toEqual({
+  expect(dom[0]).toStrictEqual({
     childCount: options.length,
     className: ClassNames.Select,
     name: InputName.Output,

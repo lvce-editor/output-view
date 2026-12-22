@@ -6,7 +6,7 @@ test('handleError returns the same state with all properties preserved', async (
   const state = createDefaultState()
   const result = await handleError(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result).not.toBe(state) // Should be a new object
 })
 
@@ -25,7 +25,7 @@ test('handleError preserves state properties with custom values', async () => {
   }
   const result = await handleError(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result).not.toBe(state)
 })
 
@@ -38,7 +38,7 @@ test('handleError preserves error-related properties', async () => {
   }
   const result = await handleError(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result.error).toBe('File not found')
   expect(result.errorCode).toBe(404)
   expect(result.message).toBe('Failed to load file')
@@ -52,8 +52,8 @@ test('handleError preserves array properties', async () => {
   }
   const result = await handleError(state)
 
-  expect(result).toEqual(state)
-  expect(result.collapsedUris).toEqual(['file:///error1.log', 'file:///error2.log'])
+  expect(result).toStrictEqual(state)
+  expect(result.collapsedUris).toStrictEqual(['file:///error1.log', 'file:///error2.log'])
   expect(result).not.toBe(state)
 })
 
@@ -86,7 +86,7 @@ test('handleError handles state with all properties set', async () => {
   }
   const result = await handleError(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result).not.toBe(state)
 })
 
@@ -96,7 +96,7 @@ test('handleError returns a promise', async () => {
 
   expect(result).toBeInstanceOf(Promise)
   const resolved = await result
-  expect(resolved).toEqual(state)
+  expect(resolved).toStrictEqual(state)
 })
 
 test('handleError handles state with no error', async () => {
@@ -108,7 +108,7 @@ test('handleError handles state with no error', async () => {
   }
   const result = await handleError(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result.error).toBe('')
   expect(result.errorCode).toBe(0)
   expect(result.message).toBe('')
@@ -124,7 +124,7 @@ test('handleError handles state with network error', async () => {
   }
   const result = await handleError(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result.error).toBe('Network error: ECONNREFUSED')
   expect(result.errorCode).toBe(-1)
   expect(result.message).toBe('Unable to connect to server')
@@ -140,7 +140,7 @@ test('handleError handles state with permission error', async () => {
   }
   const result = await handleError(state)
 
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result.error).toBe('Permission denied: EACCES')
   expect(result.errorCode).toBe(-2)
   expect(result.message).toBe('Insufficient permissions to read file')

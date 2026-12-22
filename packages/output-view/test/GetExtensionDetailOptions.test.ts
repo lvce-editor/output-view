@@ -10,13 +10,13 @@ test('does not offer a channel before any errors are logged', async () => {
       throw new Error('file not found')
     },
   })
-  expect(await getExtensionDetailOptions()).toEqual([])
-  expect(rpc.invocations).toEqual([['FileSystem.readFile', uri]])
+  expect(await getExtensionDetailOptions()).toStrictEqual([])
+  expect(rpc.invocations).toStrictEqual([['FileSystem.readFile', uri]])
 })
 
 test.each(['Error: failed to load changelog', ''])('offers the channel when its log exists, including after clearing: %s', async (content) => {
   using _rpc = FileSystemWorker.registerMockRpc({
     'FileSystem.readFile': () => content,
   })
-  expect(await getExtensionDetailOptions()).toEqual([{ id: 'ExtensionDetail', label: 'Extension Detail', uri }])
+  expect(await getExtensionDetailOptions()).toStrictEqual([{ id: 'ExtensionDetail', label: 'Extension Detail', uri }])
 })

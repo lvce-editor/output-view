@@ -6,7 +6,7 @@ import { setOutputChannel } from '../src/parts/SetOutputChannel/SetOutputChannel
 test('setOutputChannel - returns same state for now', async () => {
   const state: OutputState = createDefaultState()
   const result = await setOutputChannel(state)
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
 })
 
 test('setOutputChannel returns a new state', async () => {
