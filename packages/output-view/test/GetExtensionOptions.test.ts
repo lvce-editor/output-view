@@ -13,8 +13,8 @@ test('getExtensionOptions - returns channels on success', async () => {
 
   const result = await getExtensionOptions()
 
-  expect(result).toEqual(mockChannels)
-  expect(mockRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
+  expect(result).toStrictEqual(mockChannels)
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
 })
 
 test('getExtensionOptions - returns empty array on error', async () => {
@@ -26,6 +26,6 @@ test('getExtensionOptions - returns empty array on error', async () => {
 
   const result = await getExtensionOptions()
 
-  expect(result).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
+  expect(result).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
 })

@@ -31,19 +31,19 @@ test('application output listing, reading, selection, refresh and clearing stay 
   const initial = { ...createDefaultState(), platform: PlatformType.Web }
   const source = await loadContent({ ...initial, applicationId: 'source' }, {})
   let preview = await loadContent({ ...initial, applicationId: 'preview' }, {})
-  expect(source.listItems).toEqual([[{ type: LinePartType.Text, value: 'Source build' }]])
-  expect(preview.listItems).toEqual([[{ type: LinePartType.Text, value: 'Preview build' }]])
+  expect(source.listItems).toStrictEqual([[{ type: LinePartType.Text, value: 'Source build' }]])
+  expect(preview.listItems).toStrictEqual([[{ type: LinePartType.Text, value: 'Preview build' }]])
   logs.preview = 'Second build'
   preview = await refresh(preview)
-  expect(preview.listItems).toEqual([[{ type: LinePartType.Text, value: 'Second build' }]])
+  expect(preview.listItems).toStrictEqual([[{ type: LinePartType.Text, value: 'Second build' }]])
   preview = await refreshOptions(preview)
   preview = await selectChannel(preview, 'build')
   expect(preview.applicationId).toBe('preview')
   preview = await clear(preview)
   expect(preview.error).toBe('')
-  expect(logs).toEqual({ preview: '', source: 'Source build' })
+  expect(logs).toStrictEqual({ preview: '', source: 'Source build' })
   expect(extensionRpc.invocations.every((invocation) => invocation[0] === 'Extensions.invokeForApplication')).toBe(true)
-  expect(fileSystemRpc.invocations).toEqual([
+  expect(fileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'memfs:///extension-detail-output.txt'],
     ['FileSystem.readFile', 'memfs:///extension-detail-output.txt'],
     ['FileSystem.readFile', 'memfs:///extension-detail-output.txt'],

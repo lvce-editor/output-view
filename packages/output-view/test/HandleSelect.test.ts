@@ -23,12 +23,12 @@ test('handleSelect - loads lines and updates state', async () => {
     selectedOption: 'a',
   }
   const result = await handleSelect(state, 'a')
-  expect(result.listItems).toEqual([[{ type: LinePartType.Text, value: 'l1' }], [{ type: LinePartType.Text, value: 'l2' }]])
+  expect(result.listItems).toStrictEqual([[{ type: LinePartType.Text, value: 'l1' }], [{ type: LinePartType.Text, value: 'l2' }]])
   expect(result.error).toBe('')
   expect(result.errorCode).toBe(0)
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'file:///a'],
     ['FileSystem.watchFile', expect.any(Number), 'file:///a', expect.any(Number)],
   ])
-  expect(mockRendererRpc.invocations).toEqual([])
+  expect(mockRendererRpc.invocations).toStrictEqual([])
 })

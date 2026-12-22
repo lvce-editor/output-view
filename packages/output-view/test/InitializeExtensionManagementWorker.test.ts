@@ -8,7 +8,7 @@ test('initializeExtensionManagementWorker registers lazy RPC', async () => {
     'SendMessagePortToExtensionHostWorker.sendMessagePortToExtensionManagementWorker': () => undefined,
   })
   await initializeExtensionManagementWorker()
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   const rpc = RpcRegistry.get(RpcRegistry.RpcId.ExtensionManagementWorker)
   expect(rpc).toBeDefined()
   await rpc.dispose()

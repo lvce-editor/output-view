@@ -7,7 +7,7 @@ import * as OutputActions from '../src/parts/OutputActions/OutputActions.ts'
 test('getActions returns empty array for default state', () => {
   const state = createDefaultState()
   const actions = OutputActions.getActions(state)
-  expect(actions).toEqual([])
+  expect(actions).toStrictEqual([])
 })
 
 test('getActions returns empty array for state with options', () => {
@@ -19,7 +19,7 @@ test('getActions returns empty array for state with options', () => {
     ],
   }
   const actions = OutputActions.getActions(state)
-  expect(actions).toEqual([])
+  expect(actions).toStrictEqual([])
 })
 
 test('getActions returns empty array for state with selected option', () => {
@@ -32,7 +32,7 @@ test('getActions returns empty array for state with selected option', () => {
     selectedOption: 'main',
   }
   const actions = OutputActions.getActions(state)
-  expect(actions).toEqual([])
+  expect(actions).toStrictEqual([])
 })
 
 test('getActions returns empty array for state with filter value', () => {
@@ -42,7 +42,7 @@ test('getActions returns empty array for state with filter value', () => {
     options: [{ id: 'main', label: 'Main', uri: 'file:///main' }],
   }
   const actions = OutputActions.getActions(state)
-  expect(actions).toEqual([])
+  expect(actions).toStrictEqual([])
 })
 
 test('getActions returns empty array for state with error', () => {
@@ -52,7 +52,7 @@ test('getActions returns empty array for state with error', () => {
     errorCode: 500,
   }
   const actions = OutputActions.getActions(state)
-  expect(actions).toEqual([])
+  expect(actions).toStrictEqual([])
 })
 
 test('getActions returns empty array for complex state', () => {
@@ -71,7 +71,7 @@ test('getActions returns empty array for complex state', () => {
     selectedOption: 'main',
   }
   const actions = OutputActions.getActions(state)
-  expect(actions).toEqual([])
+  expect(actions).toStrictEqual([])
 })
 
 test('getActions returns consistent empty array', () => {
@@ -79,7 +79,7 @@ test('getActions returns consistent empty array', () => {
   const actions1 = OutputActions.getActions(state)
   const actions2 = OutputActions.getActions(state)
 
-  expect(actions1).toEqual([])
-  expect(actions2).toEqual([])
-  expect(actions1).toEqual(actions2) // Same reference
+  expect(actions1).toStrictEqual([])
+  expect(actions2).toStrictEqual([])
+  expect(actions1).toStrictEqual(actions2) // Same reference
 })

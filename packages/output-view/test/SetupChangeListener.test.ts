@@ -16,7 +16,7 @@ test('should setup change listener with new watch id', async () => {
   await setupChangeListener(oldWatchId, newWatchId, uri)
 
   expect(WatchCallbacks.hasWatchCallback(newWatchId)).toBe(true)
-  expect(mockRpc.invocations).toEqual([['FileSystem.watchFile', newWatchId, uri, 7001]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.watchFile', newWatchId, uri, 7001]])
 })
 
 test('should cleanup old watch id and setup new one', async () => {
@@ -37,7 +37,7 @@ test('should cleanup old watch id and setup new one', async () => {
 
   expect(WatchCallbacks.hasWatchCallback(oldWatchId)).toBe(false)
   expect(WatchCallbacks.hasWatchCallback(newWatchId)).toBe(true)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.unwatchFile', oldWatchId],
     ['FileSystem.watchFile', newWatchId, uri, 7001],
   ])
@@ -52,7 +52,7 @@ test('should not watch isolated extension output as a file', async () => {
   await setupChangeListener(0, newWatchId, 'extension-output://test.extension/channel')
 
   expect(WatchCallbacks.hasWatchCallback(newWatchId)).toBe(false)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('should clean up old file watcher when selecting isolated extension output', async () => {
@@ -66,7 +66,7 @@ test('should clean up old file watcher when selecting isolated extension output'
 
   expect(WatchCallbacks.hasWatchCallback(456)).toBe(false)
   expect(WatchCallbacks.hasWatchCallback(newWatchId)).toBe(false)
-  expect(mockRpc.invocations).toEqual([['FileSystem.unwatchFile', 456]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.unwatchFile', 456]])
 })
 
 test('should handle errors gracefully', async () => {
@@ -83,7 +83,7 @@ test('should handle errors gracefully', async () => {
 
   // Should not throw, but watchFile won't be called due to error handling
   await expect(setupChangeListener(oldWatchId, newWatchId, uri)).resolves.toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['FileSystem.unwatchFile', oldWatchId]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.unwatchFile', oldWatchId]])
 })
 
 test('should call FileSystem methods with correct parameters', async () => {
@@ -98,7 +98,7 @@ test('should call FileSystem methods with correct parameters', async () => {
 
   await setupChangeListener(oldWatchId, newWatchId, uri)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.unwatchFile', oldWatchId],
     ['FileSystem.watchFile', newWatchId, uri, 7001],
   ])

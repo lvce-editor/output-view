@@ -38,8 +38,8 @@ test('getWindowLogUri', async () => {
   })
 
   expect(await getWindowLogUri('file:///logs')).toBe('file:///logs/42/2026-05-05T15-23-01.456Z.txt')
-  expect(mockRendererRpc.invocations).toEqual([['GetWindowId.getWindowId']])
-  expect(mockFileSystemRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', 'file:///logs/42']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['GetWindowId.getWindowId']])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', 'file:///logs/42']])
 })
 
 test('getWindowLogUri - falls back to legacy log file when the window folder is empty', async () => {

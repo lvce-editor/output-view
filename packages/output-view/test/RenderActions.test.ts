@@ -30,5 +30,5 @@ test('renderActions - selects the channel whose output is displayed', () => {
   const dom = renderActions(state)
   const selectedOptions = dom.filter((node) => node.selected)
 
-  expect(selectedOptions).toEqual([expect.objectContaining({ value: 'devcontainer' })])
+  expect(selectedOptions).toStrictEqual([expect.objectContaining({ value: 'devcontainer' })])
 })

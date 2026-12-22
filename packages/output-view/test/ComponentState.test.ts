@@ -16,13 +16,13 @@ test('gets the current worker state', () => {
   const newState = { ...oldState, filterValue: 'current filter' }
   OutputStates.set(uid, oldState, newState)
 
-  expect(commandMap['Output.getComponentState'](uid)).toEqual(newState)
+  expect(commandMap['Output.getComponentState'](uid)).toStrictEqual(newState)
 })
 
 test('gets the component virtual DOM', () => {
   const dom = commandMap['Output.getComponentDom'](uid)
 
-  expect(dom).toEqual(expect.arrayContaining([expect.objectContaining({ className: 'Viewlet Output' })]))
+  expect(dom).toStrictEqual(expect.arrayContaining([expect.objectContaining({ className: 'Viewlet Output' })]))
 })
 
 test('sets component state while retaining its output watcher', async () => {
@@ -40,7 +40,7 @@ test.each([null, [], 'invalid', 1])('rejects invalid component state %p without 
 
   await expect(commandMap['Output.setComponentState'](uid, value)).rejects.toThrow('Output state must be an object')
 
-  expect(OutputStates.get(uid)).toEqual(before)
+  expect(OutputStates.get(uid)).toStrictEqual(before)
 })
 
 test('rejects a changed uid without changing state', async () => {
@@ -48,5 +48,5 @@ test('rejects a changed uid without changing state', async () => {
 
   await expect(commandMap['Output.setComponentState'](uid, { ...before.newState, uid: 43 })).rejects.toThrow('Output state uid must remain 42')
 
-  expect(OutputStates.get(uid)).toEqual(before)
+  expect(OutputStates.get(uid)).toStrictEqual(before)
 })

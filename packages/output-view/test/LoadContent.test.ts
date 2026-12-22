@@ -24,8 +24,8 @@ test('loadContent reads isolated extension output without creating a file watche
     selectedOption: 'channel',
     watchId: 0,
   })
-  expect(mockFileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'memfs:///extension-detail-output.txt']])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.getOutputChannelProviders'], ['Extensions.readOutputChannel', uri]])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([['FileSystem.readFile', 'memfs:///extension-detail-output.txt']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders'], ['Extensions.readOutputChannel', uri]])
 })
 
 test('loadContent returns an empty state when web has no output channels', async () => {
@@ -55,11 +55,11 @@ test('loadContent returns an empty state when web has no output channels', async
     watchId: 0,
   })
   expect(result.buttons).toHaveLength(3)
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'memfs:///extension-detail-output.txt'],
     ['FileSystem.unwatchFile', 456],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
 })
 
 test('loadContent returns a new state with expected properties', async () => {
@@ -84,13 +84,13 @@ test('loadContent returns a new state with expected properties', async () => {
     listItems: [[{ type: LinePartType.Text, value: 'test content' }]],
     message: expect.any(String),
   })
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'memfs:///extension-detail-output.txt'],
     ['FileSystem.readFile', expect.any(String)],
     ['FileSystem.watchFile', expect.any(Number), expect.any(String), expect.any(Number)],
   ])
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getLogsDir']])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getLogsDir']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
 })
 
 test('loadContent handles savedState with collapsedUris', async () => {
@@ -110,14 +110,14 @@ test('loadContent handles savedState with collapsedUris', async () => {
     collapsedUris: ['uri1', 'uri2', 'uri3'],
   }
   const result = await loadContent(state, savedState)
-  expect(result.collapsedUris).toEqual(['uri1', 'uri2', 'uri3'])
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(result.collapsedUris).toStrictEqual(['uri1', 'uri2', 'uri3'])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'memfs:///extension-detail-output.txt'],
     ['FileSystem.readFile', expect.any(String)],
     ['FileSystem.watchFile', expect.any(Number), expect.any(String), expect.any(Number)],
   ])
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getLogsDir']])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getLogsDir']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
 })
 
 test('loadContent handles savedState with invalid collapsedUris', async () => {
@@ -137,14 +137,14 @@ test('loadContent handles savedState with invalid collapsedUris', async () => {
     collapsedUris: 'not an array',
   }
   const result = await loadContent(state, savedState)
-  expect(result.collapsedUris).toEqual([])
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(result.collapsedUris).toStrictEqual([])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'memfs:///extension-detail-output.txt'],
     ['FileSystem.readFile', expect.any(String)],
     ['FileSystem.watchFile', expect.any(Number), expect.any(String), expect.any(Number)],
   ])
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getLogsDir']])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getLogsDir']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
 })
 
 test('loadContent handles savedState with mixed collapsedUris', async () => {
@@ -164,14 +164,14 @@ test('loadContent handles savedState with mixed collapsedUris', async () => {
     collapsedUris: ['uri1', 123, 'uri3'],
   }
   const result = await loadContent(state, savedState)
-  expect(result.collapsedUris).toEqual([])
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(result.collapsedUris).toStrictEqual([])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'memfs:///extension-detail-output.txt'],
     ['FileSystem.readFile', expect.any(String)],
     ['FileSystem.watchFile', expect.any(Number), expect.any(String), expect.any(Number)],
   ])
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getLogsDir']])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getLogsDir']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
 })
 
 test('loadContent handles savedState with null collapsedUris', async () => {
@@ -191,14 +191,14 @@ test('loadContent handles savedState with null collapsedUris', async () => {
     collapsedUris: null,
   }
   const result = await loadContent(state, savedState)
-  expect(result.collapsedUris).toEqual([])
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(result.collapsedUris).toStrictEqual([])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'memfs:///extension-detail-output.txt'],
     ['FileSystem.readFile', expect.any(String)],
     ['FileSystem.watchFile', expect.any(Number), expect.any(String), expect.any(Number)],
   ])
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getLogsDir']])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getLogsDir']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
 })
 
 test('loadContent selects the requested channel before the first render', async () => {
@@ -218,5 +218,5 @@ test('loadContent selects the requested channel before the first render', async 
   const result = await loadContent(state, { selectedOption: 'first' })
 
   expect(result.selectedOption).toBe('second')
-  expect(result.listItems).toEqual([[{ type: LinePartType.Text, value: 'second channel content' }]])
+  expect(result.listItems).toStrictEqual([[{ type: LinePartType.Text, value: 'second channel content' }]])
 })

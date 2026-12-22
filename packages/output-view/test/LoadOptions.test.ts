@@ -18,7 +18,7 @@ test('loadOptions - electron', async () => {
     'Extensions.getOutputChannelProviders': () => [{ id: 'Extension', label: 'Extension', uri: 'extension-output://extension/channel' }],
   })
 
-  expect(await loadOptions(PlatformType.Electron)).toEqual([
+  expect(await loadOptions(PlatformType.Electron)).toStrictEqual([
     {
       id: 'MainProcess',
       label: 'Main Process',
@@ -40,12 +40,12 @@ test('loadOptions - electron', async () => {
       uri: 'extension-output://extension/channel',
     },
   ])
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getLogsDir'], ['GetWindowId.getWindowId']])
-  expect(mockFileSystemRpc.invocations).toEqual([
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getLogsDir'], ['GetWindowId.getWindowId']])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', 'memfs:///extension-detail-output.txt'],
     ['FileSystem.readDirWithFileTypes', 'file:///logs/42'],
   ])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
 })
 
 test('loadOptions - web', async () => {
@@ -54,8 +54,8 @@ test('loadOptions - web', async () => {
     'Extensions.getOutputChannelProviders': () => [{ id: 'Extension', label: 'Extension', uri: 'extension-output://extension/channel' }],
   })
 
-  expect(await loadOptions(PlatformType.Web)).toEqual([{ id: 'Extension', label: 'Extension', uri: 'extension-output://extension/channel' }])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
+  expect(await loadOptions(PlatformType.Web)).toStrictEqual([{ id: 'Extension', label: 'Extension', uri: 'extension-output://extension/channel' }])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
 })
 
 test('loadOptions - web with no output channels', async () => {
@@ -64,8 +64,8 @@ test('loadOptions - web with no output channels', async () => {
     'Extensions.getOutputChannelProviders': () => [],
   })
 
-  expect(await loadOptions(PlatformType.Web)).toEqual([])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
+  expect(await loadOptions(PlatformType.Web)).toStrictEqual([])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
 })
 
 test('loadOptions - test platform uses legacy window log file', async () => {
@@ -87,9 +87,9 @@ test('loadOptions - test platform uses legacy window log file', async () => {
     uri: 'file:///logs/log-window.txt',
   })
   expect(options).not.toContainEqual(expect.objectContaining({ id: 'PreviewSandbox' }))
-  expect(mockRendererRpc.invocations).toEqual([['PlatformPaths.getLogsDir']])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.getOutputChannelProviders']])
-  expect(mockFileSystemRpc.invocations).toEqual([['FileSystem.readFile', 'memfs:///extension-detail-output.txt']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['PlatformPaths.getLogsDir']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.getOutputChannelProviders']])
+  expect(mockFileSystemRpc.invocations).toStrictEqual([['FileSystem.readFile', 'memfs:///extension-detail-output.txt']])
 })
 
 test('loadOptions omits the preview channel and does not create its log until a preview opens', async () => {

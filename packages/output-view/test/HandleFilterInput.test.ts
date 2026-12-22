@@ -15,7 +15,7 @@ test('handleFilterInput - updates filter and filteredItems', async () => {
   }
   const result = await handleFilterInput(state, 'a')
   expect(result.filterValue).toBe('a')
-  expect(result.filteredItems).toEqual([
+  expect(result.filteredItems).toStrictEqual([
     [{ type: LinePartType.Text, value: 'apple' }],
     [{ type: LinePartType.Text, value: 'banana' }],
     [{ type: LinePartType.Text, value: 'carrot' }],

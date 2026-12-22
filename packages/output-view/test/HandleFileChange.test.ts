@@ -11,7 +11,7 @@ beforeEach(() => {
 test.each([123, 999])('ignores a file change with no matching watch ID (%i)', async (watchId) => {
   using mockRpc = RendererWorker.registerMockRpc({})
   await expect(handleFileChange(watchId)).resolves.toBeUndefined()
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('should handle file change with matching watchId', async () => {
@@ -31,7 +31,7 @@ test('should handle file change with matching watchId', async () => {
 
   await handleFileChange(123)
 
-  expect(mockRpc.invocations).toEqual([['Output.refresh']])
+  expect(mockRpc.invocations).toStrictEqual([['Output.refresh']])
 
   // Clean up
   OutputStates.dispose(key)
@@ -59,7 +59,7 @@ test('should handle file change with multiple states where one matches', async (
   await handleFileChange(456)
 
   // Should only call refresh for the matching watchId
-  expect(mockRpc.invocations).toEqual([['Output.refresh']])
+  expect(mockRpc.invocations).toStrictEqual([['Output.refresh']])
 
   // Clean up
   OutputStates.dispose(key1)
@@ -89,7 +89,7 @@ test('should handle file change with multiple matching watchIds', async () => {
   await handleFileChange(123)
 
   // Should call refresh twice for the two matching watchIds
-  expect(mockRpc.invocations).toEqual([['Output.refresh'], ['Output.refresh']])
+  expect(mockRpc.invocations).toStrictEqual([['Output.refresh'], ['Output.refresh']])
 
   // Clean up
   OutputStates.dispose(key1)
@@ -114,7 +114,7 @@ test('should handle file change with zero watchId', async () => {
 
   await handleFileChange(0)
 
-  expect(mockRpc.invocations).toEqual([['Output.refresh']])
+  expect(mockRpc.invocations).toStrictEqual([['Output.refresh']])
 
   // Clean up
   OutputStates.dispose(key)
@@ -137,7 +137,7 @@ test('should handle file change with negative watchId', async () => {
 
   await handleFileChange(-1)
 
-  expect(mockRpc.invocations).toEqual([['Output.refresh']])
+  expect(mockRpc.invocations).toStrictEqual([['Output.refresh']])
 
   // Clean up
   OutputStates.dispose(key)
@@ -163,7 +163,7 @@ test('should handle file change when refresh throws error', async () => {
   // The function will throw if refresh fails
   await expect(handleFileChange(123)).rejects.toThrow('Refresh failed')
 
-  expect(mockRpc.invocations).toEqual([['Output.refresh']])
+  expect(mockRpc.invocations).toStrictEqual([['Output.refresh']])
 
   // Clean up
   OutputStates.dispose(key)

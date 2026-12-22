@@ -8,7 +8,7 @@ test('initializeFileSystemWorker registers FileSystemWorker RPC', async () => {
     'SendMessagePortToExtensionHostWorker.sendMessagePortToFileSystemWorker': () => undefined,
   })
   await initializeFileSystemWorker()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'SendMessagePortToExtensionHostWorker.sendMessagePortToFileSystemWorker',
       expect.any(MessagePort),

@@ -6,12 +6,12 @@ import { getOptionVirtualDom } from '../src/parts/GetOptionVirtualDom/GetOptionV
 test('getOptionVirtualDom - renders option with text', () => {
   const dom = getOptionVirtualDom({ id: 'main', label: 'Main', uri: 'file:///main' })
 
-  expect(dom[0]).toEqual({
+  expect(dom[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Option,
     selected: false,
     type: VirtualDomElements.Option,
     value: 'main',
   })
-  expect(dom[1]).toEqual({ childCount: 0, text: 'Main', type: 12 })
+  expect(dom[1]).toStrictEqual({ childCount: 0, text: 'Main', type: 12 })
 })
