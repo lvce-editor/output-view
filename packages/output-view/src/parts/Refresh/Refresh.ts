@@ -8,7 +8,7 @@ export const refresh = async (state: OutputState): Promise<OutputState> => {
   if (!matchingOption) {
     return state
   }
-  const { code, error, lines } = await loadLines(matchingOption.uri, matchingOption.parseLinks, applicationId)
+  const { code, error, lines, revision } = await loadLines(matchingOption.uri, matchingOption.parseLinks, applicationId)
   const filteredItems = filterItems(lines, filterValue)
   return {
     // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
@@ -17,5 +17,6 @@ export const refresh = async (state: OutputState): Promise<OutputState> => {
     errorCode: code,
     filteredItems,
     listItems: lines,
+    outputRevision: revision,
   }
 }

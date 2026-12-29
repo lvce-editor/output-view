@@ -23,6 +23,7 @@ export const createDefaultState = (): OutputState => {
     message: '',
     minLineY: 0,
     options: [],
+    outputRevision: 0,
     parentId: 0,
     platform: 0,
     scrollBarActive: false,

@@ -9,7 +9,12 @@ test('loadLines - success', async () => {
     'FileSystem.readFile': () => 'a\nb',
   })
   const result = await loadLines('file:///x')
-  expect(result).toStrictEqual({ code: 0, error: '', lines: [[{ type: LinePartType.Text, value: 'a' }], [{ type: LinePartType.Text, value: 'b' }]] })
+  expect(result).toStrictEqual({
+    code: 0,
+    error: '',
+    lines: [[{ type: LinePartType.Text, value: 'a' }], [{ type: LinePartType.Text, value: 'b' }]],
+    revision: 0,
+  })
   expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', 'file:///x']])
 })
 
@@ -45,6 +50,7 @@ test('loadLines - parses and aggregates structured Window logs', async () => {
         },
       ],
     ],
+    revision: 0,
   })
   expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', 'file:///log-window.txt']])
 })
@@ -61,6 +67,7 @@ test('loadLines - reads isolated extension output through extension management w
     code: 0,
     error: '',
     lines: [[{ type: LinePartType.Text, value: 'first' }], [{ type: LinePartType.Text, value: 'second' }]],
+    revision: 0,
   })
   expect(mockRpc.invocations).toStrictEqual([['Extensions.readOutputChannel', uri]])
 })
@@ -77,6 +84,7 @@ test('loadLines - keeps link-like and structured output as plain text when link 
     code: 0,
     error: '',
     lines: [[{ type: LinePartType.Text, value: 'Starting Dev Containers for file:///workspace/project' }]],
+    revision: 0,
   })
   expect(mockRpc.invocations).toStrictEqual([['Extensions.readOutputChannel', uri]])
 })
@@ -88,7 +96,7 @@ test('loadLines - file not found', async () => {
     },
   })
   const result = await loadLines('file:///missing')
-  expect(result).toStrictEqual({ code: 1, error: 'log file not found', lines: [] })
+  expect(result).toStrictEqual({ code: 1, error: 'log file not found', lines: [], revision: 0 })
   expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', 'file:///missing']])
 })
 
@@ -99,6 +107,6 @@ test('loadLines - other error', async () => {
     },
   })
   const result = await loadLines('file:///x')
-  expect(result).toStrictEqual({ code: 2, error: 'Error: boom', lines: [] })
+  expect(result).toStrictEqual({ code: 2, error: 'Error: boom', lines: [], revision: 0 })
   expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', 'file:///x']])
 })

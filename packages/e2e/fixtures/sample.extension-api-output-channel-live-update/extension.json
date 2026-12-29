@@ -2,17 +2,44 @@
   "browser": "main.ts",
   "id": "sample.extension-api-output-channel-live-update",
   "isolated": true,
-  "activation": ["*", "onCommand:sample.extensionOutput.write"],
+  "activation": [
+    "*",
+    "onCommand:sample.extensionOutput.write",
+    "onCommand:sample.extensionOutput.burst",
+    "onCommand:sample.extensionOutput.replace",
+    "onCommand:sample.extensionOutput.clear",
+    "onCommand:sample.extensionOutput.writeOther"
+  ],
   "commands": [
     {
       "id": "sample.extensionOutput.write",
       "label": "Write Extension Output"
+    },
+    {
+      "id": "sample.extensionOutput.burst",
+      "label": "Write Extension Output Burst"
+    },
+    {
+      "id": "sample.extensionOutput.replace",
+      "label": "Replace Extension Output"
+    },
+    {
+      "id": "sample.extensionOutput.clear",
+      "label": "Clear Extension Output"
+    },
+    {
+      "id": "sample.extensionOutput.writeOther",
+      "label": "Write Other Extension Output"
     }
   ],
   "outputChannels": [
     {
       "id": "sample-extension-output-live",
       "label": "Extension Output Live"
+    },
+    {
+      "id": "sample-extension-output-live-other",
+      "label": "Extension Output Live Other"
     }
   ]
 }

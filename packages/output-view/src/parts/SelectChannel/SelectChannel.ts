@@ -12,7 +12,7 @@ export const selectChannel = async (state: OutputState, id: string): Promise<Out
     return state
   }
   // TODO potential race condition when switching output channels fast
-  const { code, error, lines } = await loadLines(matchingOption.uri, matchingOption.parseLinks, applicationId)
+  const { code, error, lines, revision } = await loadLines(matchingOption.uri, matchingOption.parseLinks, applicationId)
 
   // TODO memory leak and race condition, need to dispose file watcher of previous uri
   const newWatchId = isExtensionOutputUri(matchingOption.uri) ? 0 : createWatchId()
@@ -26,6 +26,7 @@ export const selectChannel = async (state: OutputState, id: string): Promise<Out
     errorCode: code,
     filteredItems,
     listItems: lines,
+    outputRevision: revision,
     selectedOption: id,
     watchId: newWatchId,
   }
