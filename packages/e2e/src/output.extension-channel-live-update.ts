@@ -2,9 +2,6 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'output.extension-channel-live-update'
 
-// Requires a server version with an extension api and an extension management worker that report output channel changes.
-export const skip = 1
-
 export const test: Test = async ({ expect, Extension, Locator, Output, Panel, QuickPick }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/sample.extension-api-output-channel-live-update')
