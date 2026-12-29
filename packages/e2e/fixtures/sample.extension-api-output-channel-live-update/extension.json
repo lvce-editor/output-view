@@ -1,5 +1,5 @@
 {
-  "browser": "main.ts",
+  "browser": "dist/main.js",
   "id": "sample.extension-api-output-channel-live-update",
   "isolated": true,
   "activation": [

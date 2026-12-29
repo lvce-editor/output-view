@@ -11,7 +11,7 @@
     "e2e:static": "node static/empty-web.js"
   },
   "devDependencies": {
-    "@lvce-editor/api": "^9.58.0",
+    "@lvce-editor/api": "^9.66.1",
     "@lvce-editor/test-with-playwright": "^22.50.0",
     "playwright": "1.65.0"
   }
