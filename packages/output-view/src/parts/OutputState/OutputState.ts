@@ -24,6 +24,7 @@ export interface OutputState {
   readonly message: string
   readonly minLineY: number
   readonly options: readonly Option[]
+  readonly outputRevision: number
   readonly parentId: number
   readonly platform: number
   readonly scrollBarActive: boolean

@@ -37,6 +37,7 @@ export const create = (
     message: '',
     minLineY: 0,
     options: [],
+    outputRevision: 0,
     parentId,
     platform,
     scrollBarActive: false,

@@ -31,7 +31,7 @@ export const refreshOptions = async (state: OutputState): Promise<OutputState> =
       options,
     }
   }
-  const { code, error, lines } = await loadLines(option.uri, option.parseLinks, applicationId)
+  const { code, error, lines, revision } = await loadLines(option.uri, option.parseLinks, applicationId)
   const filteredItems = filterItems(lines, filterValue)
   const newWatchId = isExtensionOutputUri(option.uri) ? 0 : createWatchId()
   await setupChangeListener(watchId, newWatchId, option.uri)
@@ -43,6 +43,7 @@ export const refreshOptions = async (state: OutputState): Promise<OutputState> =
     filteredItems,
     listItems: lines,
     options,
+    outputRevision: revision,
     selectedOption: option.id,
     watchId: newWatchId,
   }

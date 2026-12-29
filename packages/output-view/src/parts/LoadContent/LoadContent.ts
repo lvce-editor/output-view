@@ -58,7 +58,7 @@ export const loadContent = async (state: OutputState, savedState: unknown): Prom
     }
   }
   const { uri } = option
-  const { code, error, lines } = await loadLines(uri, option.parseLinks, applicationId)
+  const { code, error, lines, revision } = await loadLines(uri, option.parseLinks, applicationId)
   const filteredItems = filterItems(lines, filterValue)
   const newWatchId = isExtensionOutputUri(uri) ? 0 : createWatchId()
   await setupChangeListener(watchId, newWatchId, uri)
@@ -74,6 +74,7 @@ export const loadContent = async (state: OutputState, savedState: unknown): Prom
     inputSource: InputSource.Script,
     listItems: lines,
     options,
+    outputRevision: revision,
     scrollLockEnabled,
     selectedOption: option.id,
     watchId: newWatchId,
