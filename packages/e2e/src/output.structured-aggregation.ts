@@ -6,7 +6,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, Locator, Outpu
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   await FileSystem.writeFile(`${tmpDir}/test.txt`, 'div')
   const extensionUri = import.meta.resolve('../fixtures/sample.output-channel-structured')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await Output.show()
   await Output.selectChannel('structured')
 

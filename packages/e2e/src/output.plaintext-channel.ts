@@ -7,7 +7,7 @@ export const skip = 1
 
 export const test: Test = async ({ expect, Extension, Locator, Output }) => {
   const extensionUri = import.meta.resolve('../fixtures/sample.output-channel-plaintext')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await Output.show()
   await Output.selectChannel('plaintext')
 
