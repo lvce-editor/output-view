@@ -7,7 +7,7 @@ export const skip = 1
 
 export const test: Test = async ({ expect, Extension, Locator, Output, Panel }) => {
   const extensionUri = import.meta.resolve('../fixtures/sample.extension-api-output-channel-open')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
 
   await Panel.open('Output')
   await Panel.selectIndex(1)

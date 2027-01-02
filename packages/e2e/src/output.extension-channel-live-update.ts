@@ -5,7 +5,7 @@ export const name = 'output.extension-channel-live-update'
 export const test: Test = async ({ expect, Extension, Locator, Output, Panel, QuickPick }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/sample.extension-api-output-channel-live-update')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await Panel.open('Output')
   await Panel.selectIndex(1)
   await Output.selectChannel('sample-extension-output-live')

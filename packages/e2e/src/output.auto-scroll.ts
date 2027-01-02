@@ -5,7 +5,7 @@ export const name = 'output.auto-scroll'
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Output }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   await FileSystem.writeFile(`${tmpDir}/test.txt`, 'div')
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/sample.output-channel-auto-scroll'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/sample.output-channel-auto-scroll'))
   await Output.show()
   await Output.selectChannel('auto-scroll')
   const initialTail = Locator('.OutputContent > .Line', { hasText: 'line 999' })

@@ -5,7 +5,7 @@ export const name = 'output.open-channel-focus'
 export const test: Test = async ({ Command, expect, Extension, Locator }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/sample.output-channel-multiple')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   const content = Locator('.OutputContent')
   const select = Locator('[name="output"]')
 
